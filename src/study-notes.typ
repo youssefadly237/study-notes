@@ -109,6 +109,7 @@
 
   // Heading setup
   set heading(
+    offset: 1,
     bookmarked: true,
     outlined: true,
     hanging-indent: 0pt,
