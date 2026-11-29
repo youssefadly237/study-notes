@@ -49,8 +49,10 @@ Layout
 /// - prefix (auto or string): Label shown before the counter (or as standalone text
 ///   when counted is false). `auto` uses "Lec". Default: `auto`
 /// - counted (bool): Whether to show and increment the counter. Default: `true`
+/// - label (label or none): Optional label attached to the lecture heading.
+///   Default: `none`
 /// -> content
-#let lec(subject, title, prefix: auto, counted: true) = {
+#let lec(subject, title, prefix: auto, counted: true, label: none) = {
   let lec-counter = counter("lec-" + subject)
   let resolved-prefix = if prefix == auto { "Lec" } else { prefix }
 
@@ -72,7 +74,9 @@ Layout
     set heading(numbering: none, hanging-indent: 0pt)
     show heading.where(level: 2): set text(size: 1.4em)
     counter(heading).step(level: 2)
-    heading(level: 2, outlined: true, bookmarked: true)[#title]
+    [#heading(level: 2, outlined: true, bookmarked: true)[#title]#if (
+        label != none
+      ) { label }]
   }
   v(1em)
 }
